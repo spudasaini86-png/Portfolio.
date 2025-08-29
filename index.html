@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Developer Portfolio - CSS Playground & Interactive Games</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #17a2b8;
+            --dark-color: #34495e;
+            --light-color: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(44, 62, 80, 0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--light-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--light-color) !important;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero .lead {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* CSS Hover Effects & Animations */
+        .hover-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hover-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .hover-card:hover::before {
+            left: 100%;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* CSS Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .grid-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Bootstrap Components */
+        .bootstrap-demo {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Games */
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Tic Tac Toe */
+        .tictactoe {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .tictactoe button {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            font-weight: bold;
+            border: 2px solid var(--primary-color);
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .tictactoe button:hover {
+            background: var(--light-color);
+            transform: scale(1.05);
+        }
+
+        .tictactoe button.x {
+            color: var(--accent-color);
+        }
+
+        .tictactoe button.o {
+            color: var(--secondary-color);
+        }
+
+        /* Snake Game */
+        .snake-game {
+            border: 2px solid var(--primary-color);
+            background: var(--light-color);
+            margin: 0 auto;
+        }
+
+        /* Digital Clock */
+        .digital-clock {
+            font-size: 4rem;
+            font-weight: bold;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* To-Do List */
+        .todo-list {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--light-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* Enhanced CSS Animations */
+        .animated-element {
+            display: inline-block;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: bounce 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-element::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .animated-element:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .animated-element:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            animation: float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-element:hover {
+            animation-play-state: paused;
+            transform: scale(1.1);
+        }
+
+        /* Glowing Elements */
+        .glow-element {
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .glow-element:hover {
+            box-shadow: 0 0 40px rgba(52, 152, 219, 0.8), 0 0 60px rgba(52, 152, 219, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* 3D Flip Effect */
+        .flip-card {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .flip-card-back {
+            background: linear-gradient(45deg, var(--success-color), var(--warning-color));
+            transform: rotateY(180deg);
+        }
+
+        /* Enhanced Color Effects */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .color-swatch {
+            height: 120px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .color-swatch::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .color-swatch:hover::before {
+            left: 100%;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .color-swatch:active {
+            transform: scale(0.95);
+        }
+
+        .color-swatch.rainbow {
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080);
+            background-size: 300% 300%;
+            animation: rainbowShift 3s ease infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .color-swatch.gradient {
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color), var(--success-color));
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #1a202c;
+            border-radius: 10px 10px 0 0;
+        }
+
+        /* Interactive demos */
+        .demo-container {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            background: #f8f9fa;
+        }
+
+        /* Card headers */
+        .card-header {
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+            padding: 1.5rem;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* New Games Styles */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--secondary-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: var(--primary-color);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: var(--success-color);
+            animation: pulse 0.5s ease;
+        }
+
+        .color-match-game {
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .target-color {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .color-option {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-color);
+        }
+
+        .typing-test {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .typing-text {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .typing-text .current {
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .typing-text .correct {
+            color: var(--success-color);
+        }
+
+        .typing-text .incorrect {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .lead { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .digital-clock { font-size: 2.5rem; }
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-palette"></i> CSS Playground
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" onclick="showSection('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fullstack" onclick="showSection('fullstack')">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html" onclick="showSection('html')">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css-effects" onclick="showSection('css-effects')">CSS Effects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#grid-layout" onclick="showSection('grid-layout')">Grid Layout</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap" onclick="showSection('bootstrap')">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript" onclick="showSection('javascript')">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#games" onclick="showSection('games')">Games</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero section active">
+        <div class="container">
+            <h1>Full Stack Developer Portfolio</h1>
+            <p class="lead">Professional Web Development with Interactive CSS Playground</p>
+            <p class="mb-4">Comprehensive showcase of modern web technologies including HTML, CSS, Bootstrap, JavaScript, and interactive applications</p>
+            <div class="mt-4">
+                <a href="#fullstack" class="btn btn-light btn-lg me-3" onclick="showSection('fullstack')">
+                    <i class="fas fa-rocket"></i> View Portfolio
+                </a>
+                <a href="#css-effects" class="btn btn-outline-light btn-lg me-3" onclick="showSection('css-effects')">
+                    <i class="fas fa-magic"></i> CSS Playground
+                </a>
+                <a href="#games" class="btn btn-outline-light btn-lg" onclick="showSection('games')">
+                    <i class="fas fa-gamepad"></i> Interactive Games
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Stack Development Section -->
+    <section id="fullstack" class="section">
+        <div class="container">
+            <h2 class="section-title">Full Stack Development Portfolio</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fas fa-layers"></i> Full Stack Development Overview
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">Full stack development refers to the development of both front-end and back-end portions of web applications.</p>
+                            
+                            <h5><i class="fas fa-desktop text-primary"></i> Frontend Development</h5>
+                            <p>The client-side of applications that users interact with directly. Technologies include:</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>HTML:</strong> Structure and content</li>
+                                <li class="list-group-item"><strong>CSS:</strong> Styling and layout</li>
+                                <li class="list-group-item"><strong>JavaScript:</strong> Interactivity and dynamic behavior</li>
+                                <li class="list-group-item"><strong>Frameworks:</strong> React, Angular, Vue.js</li>
+                            </ul>
+
+                            <h5><i class="fas fa-server text-success"></i> Backend Development</h5>
+                            <p>The server-side logic that powers applications behind the scenes:</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Server Languages:</strong> Node.js, Python, Java, PHP</li>
+                                <li class="list-group-item"><strong>Databases:</strong> MySQL, MongoDB, PostgreSQL</li>
+                                <li class="list-group-item"><strong>APIs:</strong> REST, GraphQL</li>
+                                <li class="list-group-item"><strong>Cloud Services:</strong> AWS, Azure, Google Cloud</li>
+                            </ul>
+
+                            <h5><i class="fas fa-tools text-warning"></i> Development Tools & Practices</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><strong>Version Control:</strong> Git, GitHub</li>
+                                <li class="list-group-item"><strong>Package Managers:</strong> npm, yarn</li>
+                                <li class="list-group-item"><strong>Build Tools:</strong> Webpack, Vite</li>
+                                <li class="list-group-item"><strong>Testing:</strong> Jest, Cypress</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Effects Section -->
+    <section id="css-effects" class="section">
+        <div class="container">
+            <h2 class="section-title">CSS Hover Effects & Animations</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <h4><i class="fas fa-magic"></i> Hover Card Effect</h4>
+                        <p>Hover over this card to see the amazing effect!</p>
+                                                 <div class="animated-element">
+                             Click me for animation!
+                         </div>
+                         <div class="mt-3">
+                             <div class="floating-element d-inline-block me-3">
+                                 <i class="fas fa-star fa-2x text-warning"></i>
+                             </div>
+                             <div class="glow-element d-inline-block me-3">
+                                 <i class="fas fa-heart fa-2x text-danger"></i>
+                             </div>
+                             <div class="flip-card d-inline-block">
+                                 <div class="flip-card-inner">
+                                     <div class="flip-card-front">
+                                         <i class="fas fa-magic fa-2x"></i>
+                                     </div>
+                                     <div class="flip-card-back">
+                                         <i class="fas fa-sparkles fa-2x"></i>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <h4><i class="fas fa-palette"></i> Color Palette</h4>
+                                                 <div class="color-palette">
+                             <div class="color-swatch" style="background: #e74c3c;">Red</div>
+                             <div class="color-swatch" style="background: #3498db;">Blue</div>
+                             <div class="color-swatch" style="background: #27ae60;">Green</div>
+                             <div class="color-swatch" style="background: #f39c12;">Orange</div>
+                             <div class="color-swatch" style="background: #9b59b6;">Purple</div>
+                             <div class="color-swatch" style="background: #1abc9c;">Teal</div>
+                             <div class="color-swatch" style="background: #e67e22;">Carrot</div>
+                             <div class="color-swatch" style="background: #8e44ad;">Wisteria</div>
+                             <div class="color-swatch" style="background: #16a085;">Green Sea</div>
+                             <div class="color-swatch" style="background: #f1c40f;">Sunflower</div>
+                             <div class="color-swatch" style="background: #2c3e50;">Midnight</div>
+                             <div class="color-swatch" style="background: #34495e;">Wet Asphalt</div>
+                             <div class="color-swatch rainbow">Rainbow</div>
+                             <div class="color-swatch gradient">Gradient</div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="hover-card">
+                        <h4><i class="fas fa-code"></i> CSS Code Examples</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Hover Effects:</h6>
+                                <pre class="bg-dark text-light p-3 rounded"><code>.hover-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}</code></pre>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Animations:</h6>
+                                <pre class="bg-dark text-light p-3 rounded"><code>@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { 
+        transform: translateY(0); 
+    }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML Section -->
+    <section id="html" class="section">
+        <div class="container">
+            <h2 class="section-title">HTML - HyperText Markup Language</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fab fa-html5"></i> HTML Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>HTML is the backbone of web development, providing structure and meaning to web content.</p>
+                            <h6>Key Concepts Demonstrated:</h6>
+                            <ul>
+                                <li>Semantic HTML elements</li>
+                                <li>Forms and input validation</li>
+                                <li>Accessibility features</li>
+                                <li>Modern HTML5 elements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fas fa-code"></i> HTML Example
+                        </div>
+                        <div class="card-body">
+                            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Semantic HTML Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;Navigation&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h1&gt;Article Title&lt;/h1&gt;
+            &lt;p&gt;Content goes here...&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;Footer content&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fas fa-play"></i> Interactive HTML Demo - Contact Form
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <form id="htmlDemo" class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane"></i> Submit Form
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <p class="mt-3"><strong>Demonstrates:</strong> Semantic form elements, input validation, accessibility attributes, and proper HTML structure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid Layout Section -->
+    <section id="grid-layout" class="section">
+        <div class="container">
+            <h2 class="section-title">CSS Grid Layout</h2>
+            
+            <div class="grid-container">
+                <div class="grid-item">
+                    <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                    <h5>Grid Item 1</h5>
+                    <p>Responsive grid layout with hover effects</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                    <h5>Grid Item 2</h5>
+                    <p>Auto-fitting columns for all screen sizes</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                    <h5>Grid Item 3</h5>
+                    <p>Smooth transitions and animations</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-lightbulb fa-3x text-info mb-3"></i>
+                    <h5>Grid Item 4</h5>
+                    <p>Modern CSS Grid implementation</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-gem fa-3x text-success mb-3"></i>
+                    <h5>Grid Item 5</h5>
+                    <p>Interactive hover states</p>
+                </div>
+                <div class="grid-item">
+                    <i class="fas fa-crown fa-3x text-warning mb-3"></i>
+                    <h5>Grid Item 6</h5>
+                    <p>Beautiful card design</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <div class="hover-card">
+                    <h4><i class="fas fa-code"></i> Grid CSS Code</h4>
+                    <pre class="bg-dark text-light p-3 rounded"><code>.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Section -->
+    <section id="bootstrap" class="section">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Components & Grid</h2>
+            
+            <div class="bootstrap-demo">
+                <h4><i class="fab fa-bootstrap"></i> Bootstrap Grid System</h4>
+                <div class="row text-center">
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-primary text-white rounded mb-3">
+                            <i class="fas fa-mobile fa-2x"></i>
+                            <h6 class="mt-2">Mobile First</h6>
+                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-success text-white rounded mb-3">
+                            <i class="fas fa-tablet fa-2x"></i>
+                            <h6 class="mt-2">Responsive</h6>
+                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="p-4 bg-info text-white rounded mb-3">
+                            <i class="fas fa-desktop fa-2x"></i>
+                            <h6 class="mt-2">Desktop Ready</h6>
+                            <span class="badge bg-light text-dark">col-12 col-md-4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bootstrap-demo">
+                <h4><i class="fas fa-edit"></i> Bootstrap Forms</h4>
+                <form class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" placeholder="Enter first name">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Enter last name">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter email">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="3" placeholder="Enter message"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="section">
+        <div class="container">
+            <h2 class="section-title">JavaScript - Dynamic Interactivity</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fab fa-js"></i> JavaScript Features
+                        </div>
+                        <div class="card-body">
+                                                         <p>JavaScript brings interactivity and dynamic behavior to web applications.</p>
+                             <h6>Key JavaScript Concepts:</h6>
+                             <ul>
+                                 <li>DOM Manipulation</li>
+                                 <li>Event Handling</li>
+                                 <li>AJAX/Fetch API</li>
+                                 <li>ES6+ Features</li>
+                                 <li>Local Storage</li>
+                                 <li>Async/Await</li>
+                                 <li>Canvas & WebGL</li>
+                                 <li>Web APIs</li>
+                                 <li>Modules & Bundling</li>
+                             </ul>
+                             <div class="mt-3">
+                                 <button class="btn btn-sm btn-outline-primary me-2" onclick="changeTheme()">
+                                     <i class="fas fa-palette"></i> Change Theme
+                                 </button>
+                                 <button class="btn btn-sm btn-outline-success me-2" onclick="showNotification()">
+                                     <i class="fas fa-bell"></i> Notification
+                                 </button>
+                                 <button class="btn btn-sm btn-outline-warning" onclick="startParticleEffect()">
+                                     <i class="fas fa-fire"></i> Particles
+                                 </button>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hover-card">
+                        <div class="card-header">
+                            <i class="fas fa-calculator"></i> Interactive Calculator
+                        </div>
+                        <div class="card-body">
+                            <div class="demo-container">
+                                <div class="calculator" style="max-width: 300px; margin: 0 auto;">
+                                    <input type="text" id="calcDisplay" class="form-control mb-2" readonly value="0">
+                                    <div class="row g-2">
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="clearCalc()">C</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('/')">/</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('*')">*</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="deleteLast()">←</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('7')">7</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('8')">8</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('9')">9</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('-')">-</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('4')">4</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('5')">5</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('6')">6</button></div>
+                                        <div class="col-3"><button class="btn btn-secondary w-100" onclick="appendToCalc('+')">+</button></div>
+                                        
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('1')">1</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('2')">2</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('3')">3</button></div>
+                                        <div class="col-3 row-span-2"><button class="btn btn-success w-100 h-100" onclick="calculate()" style="height: 76px;">=</button></div>
+                                        
+                                        <div class="col-6"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('0')">0</button></div>
+                                        <div class="col-3"><button class="btn btn-outline-primary w-100" onclick="appendToCalc('.')">.</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mt-3"><strong>Demonstrates:</strong> Event handling, DOM manipulation, and mathematical operations in JavaScript.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="section">
+        <div class="container">
+            <h2 class="section-title">Interactive Games & Tools</h2>
+            
+            <!-- Digital Clock -->
+            <div class="game-container">
+                <h4><i class="fas fa-clock"></i> Digital Clock</h4>
+                <div class="digital-clock" id="digitalClock">00:00:00</div>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div class="game-container">
+                <h4><i class="fas fa-times"></i> Tic Tac Toe</h4>
+                <div class="text-center mb-3">
+                    <p class="h5" id="gameStatus">Player X's turn</p>
+                    <button class="btn btn-primary" onclick="resetGame()">Reset Game</button>
+                </div>
+                <div class="tictactoe" id="tictactoe">
+                    <button onclick="makeMove(0)"></button>
+                    <button onclick="makeMove(1)"></button>
+                    <button onclick="makeMove(2)"></button>
+                    <button onclick="makeMove(3)"></button>
+                    <button onclick="makeMove(4)"></button>
+                    <button onclick="makeMove(5)"></button>
+                    <button onclick="makeMove(6)"></button>
+                    <button onclick="makeMove(7)"></button>
+                    <button onclick="makeMove(8)"></button>
+                </div>
+            </div>
+
+            <!-- Snake Game -->
+            <div class="game-container">
+                <h4><i class="fas fa-snake"></i> Snake Game</h4>
+                <div class="text-center mb-3">
+                    <p class="h5">Score: <span id="snakeScore">0</span></p>
+                    <button class="btn btn-success" onclick="startSnakeGame()">Start Game</button>
+                    <button class="btn btn-warning" onclick="pauseSnakeGame()">Pause</button>
+                </div>
+                <canvas id="snakeCanvas" class="snake-game" width="400" height="400"></canvas>
+                <div class="mt-3">
+                    <p><strong>Controls:</strong> Use arrow keys to control the snake</p>
+                </div>
+            </div>
+
+                         <!-- To-Do List -->
+             <div class="game-container">
+                 <h4><i class="fas fa-tasks"></i> To-Do List</h4>
+                 <div class="todo-list">
+                     <div class="input-group mb-3">
+                         <input type="text" class="form-control" id="todoInput" placeholder="Add new task...">
+                         <button class="btn btn-primary" onclick="addTodo()">
+                             <i class="fas fa-plus"></i> Add
+                         </button>
+                     </div>
+                     <div id="todoList">
+                         <div class="todo-item">
+                             <input type="checkbox" class="form-check-input me-3" onchange="toggleTodo(this)">
+                             <span>Learn CSS Grid Layout</span>
+                             <button class="btn btn-sm btn-danger ms-auto" onclick="removeTodo(this)">
+                                 <i class="fas fa-trash"></i>
+                             </button>
+                         </div>
+                         <div class="todo-item">
+                             <input type="checkbox" class="form-check-input me-3" onchange="toggleTodo(this)">
+                             <span>Practice CSS Animations</span>
+                             <button class="btn btn-sm btn-danger ms-auto" onclick="removeTodo(this)">
+                                 <i class="fas fa-trash"></i>
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+
+             <!-- Memory Card Game -->
+             <div class="game-container">
+                 <h4><i class="fas fa-cards-blank"></i> Memory Card Game</h4>
+                 <div class="text-center mb-3">
+                     <p class="h5">Score: <span id="memoryScore">0</span> | Moves: <span id="memoryMoves">0</span></p>
+                     <button class="btn btn-primary" onclick="startMemoryGame()">Start New Game</button>
+                 </div>
+                 <div class="memory-game" id="memoryGame">
+                     <!-- Cards will be generated by JavaScript -->
+                 </div>
+             </div>
+
+             <!-- Color Match Game -->
+             <div class="game-container">
+                 <h4><i class="fas fa-palette"></i> Color Match Game</h4>
+                 <div class="text-center mb-3">
+                     <p class="h5">Score: <span id="colorScore">0</span> | Time: <span id="colorTime">30</span>s</p>
+                     <button class="btn btn-success" onclick="startColorGame()">Start Game</button>
+                 </div>
+                 <div class="color-match-game" id="colorMatchGame">
+                     <div class="target-color" id="targetColor"></div>
+                     <div class="color-options" id="colorOptions">
+                         <!-- Color options will be generated by JavaScript -->
+                     </div>
+                 </div>
+             </div>
+
+             <!-- Typing Speed Test -->
+             <div class="game-container">
+                 <h4><i class="fas fa-keyboard"></i> Typing Speed Test</h4>
+                 <div class="text-center mb-3">
+                     <p class="h5">WPM: <span id="typingWPM">0</span> | Accuracy: <span id="typingAccuracy">0</span>%</p>
+                     <button class="btn btn-info" onclick="startTypingTest()">Start Test</button>
+                 </div>
+                 <div class="typing-test" id="typingTest">
+                     <div class="typing-text" id="typingText">
+                         The quick brown fox jumps over the lazy dog. This pangram contains every letter of the alphabet at least once.
+                     </div>
+                     <textarea class="form-control mt-3" id="typingInput" rows="3" placeholder="Start typing here..." disabled></textarea>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-graduation-cap"></i> Full Stack Developer Portfolio</h5>
+                    <p>Comprehensive demonstration of modern web development skills through interactive examples and cutting-edge technologies.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6>Technologies Demonstrated:</h6>
+                    <div class="d-flex justify-content-md-end justify-content-center gap-3 mt-2">
+                        <i class="fab fa-html5 fa-2x text-danger" title="HTML5"></i>
+                        <i class="fab fa-css3-alt fa-2x text-primary" title="CSS3"></i>
+                        <i class="fab fa-js fa-2x text-warning" title="JavaScript"></i>
+                        <i class="fab fa-bootstrap fa-2x" style="color: #7952b3;" title="Bootstrap"></i>
+                        <i class="fab fa-react fa-2x text-info" title="React"></i>
+                        <i class="fab fa-node-js fa-2x text-success" title="Node.js"></i>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Full Stack Developer Portfolio. Built with modern web technologies and best practices.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (sectionId !== 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Digital Clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString();
+            document.getElementById('digitalClock').textContent = time;
+        }
+        setInterval(updateClock, 1000);
+
+        // Tic Tac Toe
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+
+        function makeMove(index) {
+            if (gameBoard[index] === '' && gameActive) {
+                gameBoard[index] = currentPlayer;
+                const button = document.querySelector(`#tictactoe button:nth-child(${index + 1})`);
+                button.textContent = currentPlayer;
+                button.classList.add(currentPlayer.toLowerCase());
+                
+                if (checkWinner()) {
+                    document.getElementById('gameStatus').textContent = `Player ${currentPlayer} wins!`;
+                    gameActive = false;
+                } else if (gameBoard.every(cell => cell !== '')) {
+                    document.getElementById('gameStatus').textContent = "It's a draw!";
+                    gameActive = false;
+                } else {
+                    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                    document.getElementById('gameStatus').textContent = `Player ${currentPlayer}'s turn`;
+                }
+            }
+        }
+
+        function checkWinner() {
+            const winConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+                [0, 4, 8], [2, 4, 6] // Diagonals
+            ];
+            
+            return winConditions.some(condition => {
+                return condition.every(index => {
+                    return gameBoard[index] === currentPlayer;
+                });
+            });
+        }
+
+        function resetGame() {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            gameActive = true;
+            currentPlayer = 'X';
+            document.getElementById('gameStatus').textContent = `Player ${currentPlayer}'s turn`;
+            
+            document.querySelectorAll('#tictactoe button').forEach(button => {
+                button.textContent = '';
+                button.classList.remove('x', 'o');
+            });
+        }
+
+        // Snake Game
+        let snakeCanvas, snakeCtx, snake, food, direction, gameLoop, score = 0;
+        const gridSize = 20;
+
+        function startSnakeGame() {
+            snakeCanvas = document.getElementById('snakeCanvas');
+            snakeCtx = snakeCanvas.getContext('2d');
+            
+            snake = [{x: 10, y: 10}];
+            food = generateFood();
+            direction = 'right';
+            score = 0;
+            
+            if (gameLoop) clearInterval(gameLoop);
+            
+            gameLoop = setInterval(gameStep, 150);
+            document.addEventListener('keydown', handleKeyPress);
+        }
+
+        function generateFood() {
+            return {
+                x: Math.floor(Math.random() * (snakeCanvas.width / gridSize)),
+                y: Math.floor(Math.random() * (snakeCanvas.height / gridSize))
+            };
+        }
+
+        function gameStep() {
+            const head = {...snake[0]};
+            
+            switch(direction) {
+                case 'up': head.y--; break;
+                case 'down': head.y++; break;
+                case 'left': head.x--; break;
+                case 'right': head.x++; break;
+            }
+            
+            if (head.x < 0 || head.x >= snakeCanvas.width / gridSize ||
+                head.y < 0 || head.y >= snakeCanvas.height / gridSize ||
+                snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                clearInterval(gameLoop);
+                alert(`Game Over! Score: ${score}`);
+                return;
+            }
+            
+            snake.unshift(head);
+            
+            if (head.x === food.x && head.y === food.y) {
+                food = generateFood();
+                score += 10;
+                document.getElementById('snakeScore').textContent = score;
+            } else {
+                snake.pop();
+            }
+            
+            drawSnake();
+        }
+
+        function drawSnake() {
+            snakeCtx.clearRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+            
+            // Draw snake
+            snakeCtx.fillStyle = '#27ae60';
+            snake.forEach(segment => {
+                snakeCtx.fillRect(segment.x * gridSize, segment.y * gridSize, gridSize - 2, gridSize - 2);
+            });
+            
+            // Draw food
+            snakeCtx.fillStyle = '#e74c3c';
+            snakeCtx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+        }
+
+        function handleKeyPress(e) {
+            switch(e.key) {
+                case 'ArrowUp': if (direction !== 'down') direction = 'up'; break;
+                case 'ArrowDown': if (direction !== 'up') direction = 'down'; break;
+                case 'ArrowLeft': if (direction !== 'right') direction = 'left'; break;
+                case 'ArrowRight': if (direction !== 'left') direction = 'right'; break;
+            }
+        }
+
+        function pauseSnakeGame() {
+            if (gameLoop) {
+                clearInterval(gameLoop);
+                gameLoop = null;
+            } else {
+                startSnakeGame();
+            }
+        }
+
+        // To-Do List
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                const todoItem = document.createElement('div');
+                todoItem.className = 'todo-item';
+                todoItem.innerHTML = `
+                    <input type="checkbox" class="form-check-input me-3" onchange="toggleTodo(this)">
+                    <span>${text}</span>
+                    <button class="btn btn-sm btn-danger ms-auto" onclick="removeTodo(this)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                
+                document.getElementById('todoList').appendChild(todoItem);
+                input.value = '';
+            }
+        }
+
+        function toggleTodo(checkbox) {
+            const todoItem = checkbox.parentElement;
+            if (checkbox.checked) {
+                todoItem.classList.add('completed');
+            } else {
+                todoItem.classList.remove('completed');
+            }
+        }
+
+        function removeTodo(button) {
+            button.parentElement.remove();
+        }
+
+        // Calculator Functions
+        let calcDisplay = '';
+        let calcResult = 0;
+
+        function appendToCalc(value) {
+            const display = document.getElementById('calcDisplay');
+            if (calcDisplay === '0' || calcDisplay === 'Error') {
+                calcDisplay = '';
+            }
+            calcDisplay += value;
+            display.value = calcDisplay;
+        }
+
+        function clearCalc() {
+            calcDisplay = '0';
+            calcResult = 0;
+            document.getElementById('calcDisplay').value = calcDisplay;
+        }
+
+        function deleteLast() {
+            if (calcDisplay.length > 1) {
+                calcDisplay = calcDisplay.slice(0, -1);
+            } else {
+                calcDisplay = '0';
+            }
+            document.getElementById('calcDisplay').value = calcDisplay;
+        }
+
+        function calculate() {
+            try {
+                if (!/^[0-9+\-*/.() ]+$/.test(calcDisplay)) {
+                    throw new Error('Invalid input');
+                }
+                calcResult = eval(calcDisplay);
+                calcDisplay = calcResult.toString();
+                document.getElementById('calcDisplay').value = calcDisplay;
+            } catch (error) {
+                calcDisplay = 'Error';
+                document.getElementById('calcDisplay').value = calcDisplay;
+            }
+        }
+
+        // Form Validation Demo
+        function setupFormDemo() {
+            const form = document.getElementById('htmlDemo');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const firstName = document.getElementById('firstName').value;
+                    const lastName = document.getElementById('lastName').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    if (firstName && lastName && email) {
+                        const successDiv = document.createElement('div');
+                        successDiv.className = 'alert alert-success mt-3';
+                        successDiv.innerHTML = `
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Form Submitted Successfully!</strong><br>
+                            Name: ${firstName} ${lastName}<br>
+                            Email: ${email}<br>
+                            ${message ? `Message: ${message}` : ''}
+                        `;
+                        
+                        form.appendChild(successDiv);
+                        form.reset();
+                        
+                        setTimeout(() => {
+                            if (successDiv.parentElement) {
+                                successDiv.remove();
+                            }
+                        }, 5000);
+                    }
+                });
+            }
+        }
+
+        // Enhanced JavaScript Features
+        function changeTheme() {
+            const themes = [
+                { primary: '#2c3e50', secondary: '#3498db', accent: '#e74c3c' },
+                { primary: '#8e44ad', secondary: '#9b59b6', accent: '#e67e22' },
+                { primary: '#27ae60', secondary: '#2ecc71', accent: '#f39c12' },
+                { primary: '#c0392b', secondary: '#e74c3c', accent: '#f1c40f' }
+            ];
+            
+            const currentTheme = themes[Math.floor(Math.random() * themes.length)];
+            document.documentElement.style.setProperty('--primary-color', currentTheme.primary);
+            document.documentElement.style.setProperty('--secondary-color', currentTheme.secondary);
+            document.documentElement.style.setProperty('--accent-color', currentTheme.accent);
+            
+            showNotification('Theme changed!', 'success');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        function startParticleEffect() {
+            const particles = 50;
+            const container = document.createElement('div');
+            container.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998;';
+            
+            for (let i = 0; i < particles; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 10px;
+                    height: 10px;
+                    background: ${['#e74c3c', '#3498db', '#f39c12', '#27ae60'][Math.floor(Math.random() * 4)]};
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    animation: particleFloat 3s ease-out forwards;
+                `;
+                container.appendChild(particle);
+            }
+            
+            document.body.appendChild(container);
+            
+            setTimeout(() => {
+                if (container.parentElement) {
+                    container.remove();
+                }
+            }, 3000);
+        }
+
+        // Memory Card Game
+        let memoryCards = [];
+        let flippedCards = [];
+        let memoryScore = 0;
+        let memoryMoves = 0;
+        let canFlip = true;
+
+        function startMemoryGame() {
+            const symbols = ['🎮', '🎲', '🎯', '🎪', '🎨', '🎭', '🎪', '🎨'];
+            memoryCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            memoryScore = 0;
+            memoryMoves = 0;
+            canFlip = true;
+            
+            updateMemoryUI();
+            renderMemoryCards();
+        }
+
+        function renderMemoryCards() {
+            const gameContainer = document.getElementById('memoryGame');
+            gameContainer.innerHTML = '';
+            
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.symbol = symbol;
+                card.onclick = () => flipCard(index);
+                gameContainer.appendChild(card);
+            });
+        }
+
+        function flipCard(index) {
+            if (!canFlip || flippedCards.length >= 2 || document.querySelector(`[data-index="${index}"]`).classList.contains('flipped')) {
+                return;
+            }
+            
+            const card = document.querySelector(`[data-index="${index}"]`);
+            card.classList.add('flipped');
+            card.textContent = card.dataset.symbol;
+            flippedCards.push({ index, symbol: card.dataset.symbol });
+            
+            if (flippedCards.length === 2) {
+                memoryMoves++;
+                canFlip = false;
+                
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+            
+            updateMemoryUI();
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.symbol === card2.symbol) {
+                memoryScore += 10;
+                document.querySelector(`[data-index="${card1.index}"]`).classList.add('matched');
+                document.querySelector(`[data-index="${card2.index}"]`).classList.add('matched');
+            } else {
+                document.querySelector(`[data-index="${card1.index}"]`).classList.remove('flipped');
+                document.querySelector(`[data-index="${card2.index}"]`).classList.remove('flipped');
+                document.querySelector(`[data-index="${card1.index}"]`).textContent = '';
+                document.querySelector(`[data-index="${card2.index}"]`).textContent = '';
+            }
+            
+            flippedCards = [];
+            canFlip = true;
+            updateMemoryUI();
+            
+            if (memoryScore === 80) {
+                showNotification('Memory Game Complete!', 'success');
+            }
+        }
+
+        function updateMemoryUI() {
+            document.getElementById('memoryScore').textContent = memoryScore;
+            document.getElementById('memoryMoves').textContent = memoryMoves;
+        }
+
+        // Color Match Game
+        let colorGameActive = false;
+        let colorScore = 0;
+        let colorTimeLeft = 30;
+        let colorTimer;
+
+        function startColorGame() {
+            colorGameActive = true;
+            colorScore = 0;
+            colorTimeLeft = 30;
+            colorScore = 0;
+            
+            updateColorUI();
+            generateColorRound();
+            startColorTimer();
+        }
+
+        function generateColorRound() {
+            const colors = ['#e74c3c', '#3498db', '#27ae60', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e'];
+            const targetColor = colors[Math.floor(Math.random() * colors.length)];
+            const options = [targetColor];
+            
+            while (options.length < 3) {
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                if (!options.includes(randomColor)) {
+                    options.push(randomColor);
+                }
+            }
+            
+            // Shuffle options
+            options.sort(() => Math.random() - 0.5);
+            
+            document.getElementById('targetColor').style.background = targetColor;
+            
+            const optionsContainer = document.getElementById('colorOptions');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(color => {
+                const option = document.createElement('div');
+                option.className = 'color-option';
+                option.style.background = color;
+                option.onclick = () => selectColor(color, targetColor);
+                optionsContainer.appendChild(option);
+            });
+        }
+
+        function selectColor(selected, target) {
+            if (!colorGameActive) return;
+            
+            if (selected === target) {
+                colorScore += 10;
+                showNotification('Correct! +10 points', 'success');
+            } else {
+                showNotification('Wrong color!', 'danger');
+            }
+            
+            updateColorUI();
+            generateColorRound();
+        }
+
+        function startColorTimer() {
+            colorTimer = setInterval(() => {
+                colorTimeLeft--;
+                updateColorUI();
+                
+                if (colorTimeLeft <= 0) {
+                    endColorGame();
+                }
+            }, 1000);
+        }
+
+        function endColorGame() {
+            colorGameActive = false;
+            clearInterval(colorTimer);
+            showNotification(`Game Over! Final Score: ${colorScore}`, 'info');
+        }
+
+        function updateColorUI() {
+            document.getElementById('colorScore').textContent = colorScore;
+            document.getElementById('colorTime').textContent = colorTimeLeft;
+        }
+
+        // Typing Speed Test
+        let typingActive = false;
+        let typingStartTime;
+        let typingText = "The quick brown fox jumps over the lazy dog. This pangram contains every letter of the alphabet at least once.";
+        let currentCharIndex = 0;
+
+        function startTypingTest() {
+            typingActive = true;
+            currentCharIndex = 0;
+            typingStartTime = Date.now();
+            
+            document.getElementById('typingInput').disabled = false;
+            document.getElementById('typingInput').value = '';
+            document.getElementById('typingInput').focus();
+            
+            updateTypingDisplay();
+            showNotification('Start typing!', 'info');
+        }
+
+        function updateTypingDisplay() {
+            const textElement = document.getElementById('typingText');
+            let html = '';
+            
+            for (let i = 0; i < typingText.length; i++) {
+                if (i === currentCharIndex) {
+                    html += `<span class="current">${typingText[i]}</span>`;
+                } else if (i < currentCharIndex) {
+                    html += `<span class="correct">${typingText[i]}</span>`;
+                } else {
+                    html += typingText[i];
+                }
+            }
+            
+            textElement.innerHTML = html;
+        }
+
+        function calculateTypingStats() {
+            const endTime = Date.now();
+            const timeElapsed = (endTime - typingStartTime) / 1000 / 60; // minutes
+            const wordsTyped = typingText.split(' ').length;
+            const wpm = Math.round(wordsTyped / timeElapsed);
+            const accuracy = Math.round((currentCharIndex / typingText.length) * 100);
+            
+            document.getElementById('typingWPM').textContent = wpm;
+            document.getElementById('typingAccuracy').textContent = accuracy;
+            
+            showNotification(`WPM: ${wpm}, Accuracy: ${accuracy}%`, 'success');
+        }
+
+        // Add CSS for particle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particleFloat {
+                0% { transform: translateY(0) scale(1); opacity: 1; }
+                100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateClock();
+            resetGame();
+            setupFormDemo();
+            startMemoryGame();
+            
+            // Setup typing input listener
+            document.getElementById('typingInput').addEventListener('input', function(e) {
+                if (!typingActive) return;
+                
+                const input = e.target.value;
+                if (input.length <= typingText.length) {
+                    currentCharIndex = input.length;
+                    updateTypingDisplay();
+                    
+                    if (input.length === typingText.length) {
+                        calculateTypingStats();
+                        typingActive = false;
+                        e.target.disabled = true;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
